@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khanabadosh</title>
+<meta name="description" content="Khanabadosh helps startups and organisations make their impact understood through branding, social media, campaigns and film.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a warm, hand-made studio site for impact organisations, lively but grown-up
+   IDEA a nomad's field notebook: the brochure's three circles on a route, sticky notes, taped polaroids, travel tickets, handwritten margin notes
+   PICTURE overlapping red, yellow, teal circles with icons and scribbled labels; a traveller walks the dotted route from tent to flag
+   COLOUR warm neutral paper ground with grain; full-width bands of deep brown and yellow; red, yellow, teal as notes and blobs
+   TYPE Poppins 700-800 display + DM Sans text + Caveat for handwritten notes
+   LAYOUT title across the top with sticker and lede beside it, picture band beneath; phone: title, picture, lede, buttons */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f0e6,#16100c);--sf:light-dark(#fffcf7,#221813);--sf2:light-dark(#efe5d7,#2c2019);
+--ink:light-dark(#2e1b12,#f2e7da);--head:light-dark(#4a1c0e,#f7ece0);--mut:light-dark(#6b584c,#bba999);
+--line:light-dark(#e0d3c2,#3a2b21);--br:light-dark(#652814,#efb196);--onbr:light-dark(#fff8f0,#1b0f09);
+--deep:light-dark(#4b1b0d,#2a130a);--red:#d93a2c;--yel:#f2b51d;--teal:#2ea595;--paper:#fffaf2;--dk:#3b1c05;
+--r:22px;--ease:cubic-bezier(.2,.75,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--grain),var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+ul{list-style:none;margin:0;padding:0}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;color:var(--head);letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.8vw,58px);font-weight:800;letter-spacing:-.03em}
+h3{font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(60px,7.5vw,120px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));position:relative}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--mut);max-width:34em}
+.sh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:clamp(36px,4.5vw,60px)}
+.hand{font-family:Caveat,cursive;font-weight:700;color:var(--br);font-size:clamp(24px,2.4vw,30px);line-height:1;display:inline-flex;align-items:flex-end;gap:6px}
+.hand svg{width:44px;height:40px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;font:600 16px/1 Poppins,sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .35s var(--spring),background .25s,color .25s,box-shadow .25s,border-color .25s}
+.btn.p{background:var(--br);color:var(--onbr);box-shadow:0 4px 0 color-mix(in srgb,var(--br) 55%,#000)}
+.btn.p:hover{transform:translateY(-3px) rotate(-1.5deg);background:var(--red);color:#fff;box-shadow:0 7px 0 #8f2017}
+.btn.p:active{transform:translateY(1px);box-shadow:0 2px 0 #8f2017}
+.btn.g{border-color:color-mix(in srgb,var(--br) 35%,var(--line));color:var(--head);background:transparent}
+.btn.g:hover{border-color:var(--br);transform:translateY(-2px) rotate(1deg)}
+.btn svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+:focus-visible{outline:2.5px solid var(--teal);outline-offset:3px;border-radius:8px}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dot{display:grid;place-items:center;width:56px;height:56px;color:#fff;flex:none;border-radius:58% 42% 54% 46%/48% 56% 44% 52%;transition:border-radius .7s var(--ease),transform .5s var(--spring)}
+.dot .ic{width:26px;height:26px}
+.dot.r{background:var(--red)}.dot.y{background:var(--yel);color:var(--dk)}.dot.t{background:var(--teal)}
+.card:hover .dot,li:hover>.dot{border-radius:42% 58% 46% 54%/56% 44% 56% 44%;transform:rotate(-10deg) scale(1.08)}
+.lg-d{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-l{display:none}:root:not([data-theme=light]) .lg-d{display:block}}
+:root[data-theme=dark] .lg-l{display:none}:root[data-theme=dark] .lg-d{display:block}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:transform .45s var(--spring),box-shadow .35s,border-color .35s}
+.card:hover{transform:translateY(-5px);box-shadow:0 22px 40px -26px rgba(60,25,10,.5)}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.s{border-color:var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:72px;padding-inline:max(5vw,16px)}
+.brand img{height:40px;width:auto;transition:transform .5s var(--spring)}
+.brand:hover img{transform:rotate(-3deg) scale(1.04)}
+.links{display:flex;gap:26px;margin-left:auto}
+.links a{text-decoration:none;font-weight:500;color:var(--mut);transition:color .2s;position:relative}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:3px;border-radius:3px;background:var(--yel);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.links a:hover{color:var(--head)}.links a:hover::after{transform:none}
+.nav .btn{min-height:44px;padding:10px 20px;font-size:15px}
+.mb{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--sf);color:var(--head);cursor:pointer}
+@media(max-width:900px){.links,.nav .btn{display:none}.mb{display:grid;place-items:center}
+.top.o .links{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:72px;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 20px}
+.top.o .links a{padding:14px 0;border-bottom:1px solid var(--line);font-size:18px;color:var(--head)}.top.o .links a::after{display:none}}
+
+/* hero */
+.hero{padding-top:clamp(28px,4.5vw,64px);padding-bottom:20px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:"h s" "a a";gap:20px 56px;align-items:end}
+.hgrid h1{grid-area:h}.hside{grid-area:s}.art{grid-area:a}
+.hero h1{font-size:clamp(46px,7.6vw,100px);line-height:.98;font-weight:800;letter-spacing:-.04em}
+.hero h1>span{display:block;animation:rise 1s var(--ease) both}
+.hero h1>span+span{animation-delay:.12s}
+.u{position:relative;display:inline-block}
+.u svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.3em;overflow:visible}
+.u path{fill:none;stroke:var(--red);stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s 1s var(--ease) forwards}
+.hside{display:grid;gap:24px;padding-bottom:10px;animation:rise 1s .25s var(--ease) both}
+.badge{justify-self:end;width:clamp(110px,10vw,140px);aspect-ratio:1;margin-bottom:-6px;transition:transform .5s var(--spring)}
+.badge:hover{transform:scale(1.08) rotate(8deg)}
+.badge svg{width:100%;height:100%;display:block}
+.spin{transform-box:view-box;transform-origin:100px 100px;animation:spin 22s linear infinite}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.art{margin-top:0;overflow:hidden}
+.art svg{width:100%;max-width:1080px;margin-inline:auto;height:auto;display:block;overflow:visible}
+.bob{animation:bob 7s 1.6s ease-in-out infinite}
+.cc{transform-box:fill-box;transform-origin:center;animation:pop 1s var(--spring) both}
+.cc.b{animation-delay:.15s}.cc.c{animation-delay:.3s}
+.lens{animation:fade .8s .9s both}
+.aic{color:#fff;animation:fade .7s 1s both}
+.aic.dk{color:var(--dk)}
+.ann{font:700 34px Caveat,cursive;fill:var(--br);animation:fade .8s 1.6s both}
+.annp{fill:none;stroke:var(--br);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:fade .8s 1.8s both}
+.rt{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s .8s var(--ease) forwards}
+.flag{transform-box:fill-box;transform-origin:0 50%;animation:wave 2.8s 3s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+@keyframes fade{from{opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes wave{50%{transform:skewY(-8deg) scaleX(.9)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes march{to{background-position:28px 0}}
+@media(max-width:600px){.hgrid{display:flex;flex-direction:column;align-items:stretch}.art{order:2;margin-inline:calc(-1*max(5vw,16px))}.art svg{width:150%;max-width:none;margin-left:-25%}.hside{order:3}.badge,.ann,.annp{display:none}}
+
+/* audience */
+.aud-l{margin-top:36px}
+.aud{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:14px}
+.aud li{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--sf);border:1px solid var(--line);border-radius:999px;font-weight:600;line-height:1.25;color:var(--head);font-size:15.5px;transition:transform .4s var(--spring)}
+.aud li:hover{transform:translateY(-4px) rotate(-1deg)}
+.aud .dot{width:44px;height:44px}.aud .dot .ic{width:22px;height:22px}
+@media(max-width:1000px){.aud{grid-template-columns:repeat(2,minmax(0,1fr))}.aud li:last-child{grid-column:1/-1}}
+@media(max-width:420px){.aud{grid-template-columns:1fr}}
+
+/* ribbons */
+.rib{position:relative;padding:44px 0;overflow:hidden}
+.rb{width:112%;margin-left:-6%;overflow:hidden;padding:16px 0}
+.rb.a{background:var(--yel);color:var(--dk);transform:rotate(-2.2deg);position:relative;z-index:1;box-shadow:0 10px 24px -16px rgba(60,25,10,.6)}
+.rb.b{background:var(--deep);color:#fbeee0;transform:rotate(1.6deg);position:absolute;top:50%;left:0;translate:0 -50%}
+.mq-t{display:flex;width:max-content;animation:slide 50s linear infinite}
+.rb.b .mq-t{animation-direction:reverse;animation-duration:60s}
+.rib:hover .mq-t{animation-play-state:paused}
+.mq-t span{font:700 clamp(18px,2.1vw,26px) Poppins,sans-serif;padding-inline:22px;white-space:nowrap;display:flex;align-items:center;gap:44px;letter-spacing:-.01em}
+.mq-t span::after{content:"\2726";color:var(--c,currentColor);font-size:.85em}
+.rb.b span{font:700 clamp(24px,2.6vw,32px) Caveat,cursive;letter-spacing:0}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* problems: brown band with sticky notes */
+.dkb{background:var(--grain),var(--deep);color:#f4e6d6}
+.dkb h2{color:#fff4e6}
+.dkb .lede{color:#dcc6b3}
+.dkb .hand{color:var(--yel);margin-bottom:22px}
+.notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.note{--rot:-1.8deg;position:relative;padding:34px 24px 28px;border-radius:6px 6px 18px 6px;display:grid;gap:14px;align-content:start;background:var(--c);color:#fff;transform:rotate(var(--rot));box-shadow:0 18px 30px -18px rgba(0,0,0,.6);transition:transform .5s var(--spring),box-shadow .4s}
+.note:nth-child(even){--rot:1.6deg}
+.note::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:26px;translate:-50% 0;rotate:-3deg;background:rgba(255,248,235,.55);border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.note h3{color:inherit;font-size:20px}
+.note p{font-size:16px;opacity:.92}
+.note .ic{width:40px;height:40px;stroke-width:1.5}
+.note.y,.note.c{color:var(--dk)}
+.js .note.rv:not(.in){transform:translateY(40px) rotate(calc(var(--rot) * 5))}
+.js .note.rv.in,.note{transform:rotate(var(--rot))}
+.js .note.rv.in:hover,.note:hover{transform:rotate(0) translateY(-8px) scale(1.02);box-shadow:0 28px 40px -20px rgba(0,0,0,.7)}
+@media(max-width:1000px){.notes{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px}}
+@media(max-width:560px){.notes{grid-template-columns:1fr}.sh{grid-template-columns:1fr}}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.svc .card{display:grid;gap:16px;align-content:start;padding:30px;border:0;background:color-mix(in srgb,var(--c) 13%,var(--sf))}
+.svc .card:nth-child(3){grid-column:3;grid-row:1/3;background:var(--teal);color:#fff;position:relative;overflow:hidden;align-content:end;min-height:420px}
+.svc .card:nth-child(3) h3{color:#fff;font-size:clamp(26px,2.6vw,34px);font-weight:700}
+.svc .card:nth-child(3) p{color:#e9fbf7;font-size:17px}
+.svc .card:nth-child(3) .tags li{background:rgba(255,255,255,.18);color:#fff}
+.svc .card:nth-child(3) .dot{background:#fff;color:var(--teal)}
+.reel{position:absolute;right:-60px;top:-50px;width:260px;height:260px;border-radius:50%;border:34px solid rgba(255,255,255,.13);animation:spin 30s linear infinite}
+.reel::before{content:"";position:absolute;inset:26px;border-radius:50%;border:10px dotted rgba(255,255,255,.22)}
+.svc p{color:var(--mut);font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font-size:14px;padding:5px 12px;border-radius:999px;background:var(--sf);color:var(--head)}
+.sh .hand{margin-top:14px}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.svc .card:nth-child(3){grid-column:1/-1;grid-row:auto;min-height:0}}
+@media(max-width:560px){.svc{grid-template-columns:1fr}}
+
+/* work */
+.route{display:flex;overflow-x:auto;padding:6px 2px 22px;margin-bottom:28px;scrollbar-width:thin}
+.route li{flex:none;display:grid;justify-items:start;gap:10px;padding-right:46px;position:relative;font-weight:600;color:var(--head);font-size:15px;white-space:nowrap}
+.route li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--bg);border:3.5px solid var(--c);position:relative;z-index:1;transition:transform .4s var(--spring)}
+.route li:hover::before{transform:scale(1.4)}
+.route li::after{content:"";position:absolute;top:7px;left:20px;right:4px;height:2.5px;background:repeating-linear-gradient(90deg,var(--br) 0 7px,transparent 7px 14px);opacity:.55;animation:march 1.6s linear infinite}
+.route li:last-child::after{display:none}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.wk{grid-column:span 6;display:grid;gap:18px;align-content:start;position:relative;overflow:hidden}
+.wk.s5{grid-column:span 5}.wk.s4{grid-column:span 4}.wk.s3{grid-column:span 3}
+.wk.tint{border:0;background:color-mix(in srgb,var(--c) 14%,var(--sf))}
+.wk .film{position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;border:2px dashed color-mix(in srgb,var(--c) 70%,transparent);display:grid;place-items:center;color:var(--c);animation:spin 40s linear infinite}
+.wk .film .ic{width:44px;height:44px;margin:30px 30px 0 0}
+.wh{display:flex;align-items:center;gap:12px;position:relative}
+.wh .dot{width:42px;height:42px}.wh .dot .ic{width:20px;height:20px}
+.wp{color:var(--mut);font-size:16px;max-width:30em}
+.drv{width:fit-content;min-height:44px;padding:10px 18px;font-size:15px}
+.drv[aria-disabled=true]{opacity:.65;cursor:not-allowed}
+.drv[aria-disabled=true] svg{display:none}
+.pol{display:flex;gap:18px;padding:8px 6px 4px}
+.pol figure{margin:0;flex:1;max-width:230px;background:var(--paper);padding:10px 10px 12px;border-radius:3px;box-shadow:0 12px 24px -14px rgba(40,15,5,.55);rotate:-3deg;position:relative;transition:rotate .5s var(--spring),scale .5s var(--spring)}
+.pol figure:nth-child(2){rotate:2.5deg;margin-top:14px}
+.pol figure:hover{rotate:0deg;scale:1.04;z-index:2}
+.pol figure::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:22px;translate:-50% 0;rotate:4deg;background:color-mix(in srgb,var(--yel) 55%,transparent)}
+.pol img{width:100%;aspect-ratio:5/6;object-fit:cover;border-radius:1px}
+.pol figcaption{font-size:13px;color:#7a6253;margin-top:8px;line-height:1.3}
+.pol figcaption b{display:block;font:700 21px/1.05 Caveat,cursive;color:#4a1c0e;margin-bottom:3px}
+.orgs li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1.5px dashed var(--line);font-weight:600;color:var(--head);font-size:16px;line-height:1.3}
+.orgs li:last-child{border:0}
+.orgs li span{color:var(--mut);font-weight:400;font-size:14px;text-align:right}
+@media(max-width:1000px){.wk,.wk.s5,.wk.s4,.wk.s3{grid-column:span 6}.wk.s3{grid-column:1/-1}}
+@media(max-width:640px){.bento{grid-template-columns:1fr}.wk,.wk.s5,.wk.s4,.wk.s3{grid-column:auto}}
+
+/* approach */
+.why{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-block:1.5px dashed var(--line)}
+.why li{display:grid;gap:12px;align-content:start;padding:28px 22px 30px;border-left:1.5px dashed var(--line)}
+.why li:first-child{border-left:0;padding-left:0}
+.why h3{font-size:18px}
+.why p{color:var(--mut);font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:16px}
+.steps li{position:relative;display:grid;gap:10px;padding-top:70px}
+.steps li::before{content:attr(data-n);position:absolute;top:0;left:0;width:54px;height:54px;border-radius:58% 42% 54% 46%/48% 56% 44% 52%;display:grid;place-items:center;font:800 22px Poppins,sans-serif;color:#fff;background:var(--c);z-index:1;transition:transform .5s var(--spring),border-radius .7s}
+.steps li:hover::before{transform:rotate(-12deg) scale(1.1);border-radius:42% 58% 46% 54%/56% 44% 56% 44%}
+.steps li:nth-child(2)::before{color:var(--dk)}
+.steps li::after{content:"";position:absolute;top:26px;left:64px;right:-8px;height:2.5px;background:repeating-linear-gradient(90deg,var(--br) 0 7px,transparent 7px 14px);opacity:.5;animation:march 1.6s linear infinite}
+.steps li:last-child::after{display:none}
+.steps p{color:var(--mut);font-size:16px}
+.sub{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin:clamp(52px,6vw,84px) 0 22px}
+.sub h3{font-size:clamp(26px,2.8vw,34px);font-weight:800;letter-spacing:-.02em}
+.models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tk{position:relative;display:flex;gap:20px;align-items:center;padding:26px 28px;background:color-mix(in srgb,var(--c) 14%,var(--sf));border-radius:16px;transition:transform .45s var(--spring)}
+.tk:hover{transform:translateY(-5px) rotate(-1deg)}
+.tk::before,.tk::after{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--bg);translate:0 -50%}
+.tk::before{left:-13px}.tk::after{right:-13px}
+.tk .dot{position:relative}
+.tk>div{padding-left:20px;border-left:2px dashed color-mix(in srgb,var(--c) 55%,transparent)}
+.tk p{color:var(--mut);font-size:16px;margin-top:6px}
+.price{font:700 26px Caveat,cursive;color:var(--br);rotate:-2deg}
+@media(max-width:1000px){.why{grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:0}.why li{border-left:0;padding-left:0;border-bottom:1.5px dashed var(--line)}.why li:nth-child(even){padding-left:22px;border-left:1.5px dashed var(--line)}.why li:last-child{grid-column:1/-1}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}.steps li:nth-child(2)::after{display:none}}
+@media(max-width:760px){.models{grid-template-columns:1fr}}
+@media(max-width:520px){.why,.steps{grid-template-columns:1fr}.why li:nth-child(even){padding-left:0;border-left:0}.steps li::after{display:none}}
+
+/* testimonials: yellow band */
+.yb{background:var(--grain),#f3c24a;color:var(--dk)}
+.yb h2{color:#3a1406}
+.yb .lede{color:#5c3a17}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);max-width:1080px}
+.q{--rot:-1.4deg;margin:0;display:grid;gap:22px;align-content:space-between;padding:34px 30px;background:var(--paper);border-radius:20px;color:#2e1b12;box-shadow:0 20px 36px -22px rgba(70,35,0,.55);transform:rotate(var(--rot));transition:transform .5s var(--spring)}
+.q:nth-child(2){--rot:1.2deg;margin-top:22px}
+.q:nth-child(3){--rot:-.6deg}
+.js .q.rv:not(.in){transform:translateY(40px) rotate(calc(var(--rot) * 4))}
+.js .q.rv.in,.q{transform:rotate(var(--rot))}
+.js .q.rv.in:hover,.q:hover{transform:rotate(0) translateY(-6px)}
+.q blockquote{margin:0;font:500 clamp(20px,2.1vw,26px)/1.4 Poppins,sans-serif;color:#3a1406;letter-spacing:-.01em}
+.q blockquote::before{content:"\201C";display:block;font:800 80px/.6 Poppins,sans-serif;color:var(--c);margin-bottom:8px}
+.q footer{font-size:15px;color:#7a6253}
+.q footer b{color:#3a1406;display:block}
+.yb .note2{font-size:14px;color:#5c3a17;margin-top:26px}
+@media(max-width:900px){.quotes{grid-template-columns:1fr}.q:nth-child(2){margin-top:0}}
+
+/* faq */
+.fq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px);align-items:start}
+.fq .side{position:sticky;top:100px;display:grid;gap:20px;justify-items:start}
+details{border-bottom:1.5px dashed var(--line)}
+details:first-child{border-top:1.5px dashed var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font:600 18px/1.35 Poppins,sans-serif;color:var(--head);transition:color .2s}
+summary:hover{color:var(--br)}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:40px;height:40px;border-radius:58% 42% 54% 46%/48% 56% 44% 52%;background:var(--sf2);display:grid;place-items:center;transition:transform .45s var(--spring),background .3s,color .3s}
+details:nth-child(3n+1)[open] summary i{background:var(--red);color:#fff}
+details:nth-child(3n+2)[open] summary i{background:var(--yel);color:var(--dk)}
+details:nth-child(3n)[open] summary i{background:var(--teal);color:#fff}
+details[open] summary i{transform:rotate(135deg)}
+details p{padding:0 56px 24px 0;color:var(--mut)}
+details[open] p{animation:rise .45s var(--ease)}
+@media(max-width:760px){.fq{grid-template-columns:1fr}.fq .side{position:static}details p{padding-right:0}}
+
+/* cta */
+.cta{background:var(--grain),var(--deep);color:#f6ecdf;overflow:hidden}
+.cta h2{color:#fff6ea;font-size:clamp(40px,6vw,78px)}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start;position:relative}
+.cta .lede{color:#e3cfbe;margin-top:22px}
+.cta .hand{color:var(--yel);margin-top:34px;rotate:-3deg}
+.ct{display:grid;gap:14px;margin-top:26px}
+.ct a{display:flex;align-items:center;gap:14px;text-decoration:none;font-weight:500;font-size:18px;color:#fff6ea;width:fit-content;overflow-wrap:anywhere}
+.ct a .dot{width:48px;height:48px}
+.ct a:hover span{text-decoration:underline wavy var(--yel);text-underline-offset:6px}
+form{background:var(--paper);color:#2e1b12;border-radius:26px;padding:clamp(22px,3vw,36px);display:grid;gap:16px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);rotate:1deg;transition:rotate .5s var(--spring)}
+form:focus-within{rotate:0deg}
+form h3{color:#4a1c0e;font-size:22px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#5a3a2c}
+input,select,textarea{font:16px/1.4 "DM Sans",sans-serif;color:#2e1b12;background:#fff;border:1.5px solid #e2d4c3;border-radius:12px;padding:12px 14px;min-height:48px;width:100%;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#652814;box-shadow:0 0 0 4px rgba(242,181,29,.35)}
+form .btn.p{background:#652814;color:#fff8f0;justify-content:center;box-shadow:0 4px 0 #3a1406}
+form .btn.p:hover{background:var(--red);box-shadow:0 7px 0 #8f2017}
+form .btn.g{color:#4a1c0e;border-color:#e2d4c3}
+.fine{font-size:13px;color:#7a6253}
+.done{display:none;gap:14px}
+.done pre{white-space:pre-wrap;background:#f3ebe0;border-radius:12px;padding:14px;margin:0;font:14px/1.5 "DM Sans",sans-serif;max-height:200px;overflow:auto}
+.fld{display:grid;gap:16px}form.sent .fld{display:none}form.sent .done{display:grid}
+.blobs{position:absolute;right:-90px;top:-110px;width:380px;opacity:.2;pointer-events:none}
+.blobs circle{transform-box:fill-box;transform-origin:center;animation:bob 6s ease-in-out infinite}
+.blobs circle:nth-child(2){animation-delay:-2s}.blobs circle:nth-child(3){animation-delay:-4s}
+@media(max-width:860px){.cta .wrap{grid-template-columns:1fr}form{rotate:0deg}}
+@media(max-width:480px){.row{grid-template-columns:1fr}.ct a{font-size:15px}}
+
+footer.ft{background:var(--deep);border-top:1px solid rgba(255,240,225,.12);color:#d9c4b2;padding-block:36px;font-size:15px}
+.ft .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.ft img{height:34px;width:auto}
+.ft nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+.ft a{text-decoration:none}.ft a:hover{color:var(--yel)}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .9s var(--spring);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rt,.u path{stroke-dashoffset:0}.js .rv{opacity:1}.js .rv:not(.note):not(.q){transform:none}.trav{display:none}html{scroll-behavior:auto}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 10v4h3l8 4.5V5.5L6 10H3zM17.5 9a4 4 0 0 1 0 6M7 14l1.5 5.5H11L10 15"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 7.5h12v9H3zM15 11l6-3v8l-6-3M7 16.5 5 21M11 16.5l2 4.5M9 16.5V21"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1.2-4.2L16.5 4.5l3 3L8.2 18.8 4 20zM14.5 6.5l3 3M4 20h16"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8-10-10z"/><circle cx="7.5" cy="8" r="1.5"/></symbol>
+<symbol id="i-pod" viewBox="0 0 24 24"><circle cx="9" cy="7" r="2.6"/><path d="M4 21v-6.5h10V21M3 21h12M15 4h6v4.5h-3l-2 1.8V8.5h-1z"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 15l-3-3c2-5 6-8 11-8 0 5-3 9-8 11zM9 12l-4 .5 2.5-3.5H11M12 15l-.5 4 3.5-2.5V13M5 19l2.5-2.5M15 9h.01"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5.5 14.5-14 14.5M5 19.5l8-8"/></symbol>
+<symbol id="i-ppl" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5.5a2.6 2.6 0 0 1 0 5M17.5 14.6c2.2.5 3.5 2.6 3.5 5.4"/></symbol>
+<symbol id="i-inst" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5M5 10v8M9.6 10v8M14.4 10v8M19 10v8M3 20.5h18"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V3.5M5 4h12l-2.5 4 2.5 4H5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9.5L4 20.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14.5 3v4.5H19M9 12.5h7M9 16.5h5"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 17v-3M11 17v-6M15 17v-4M19 17V9M5 11.5l5-4.5 4 3 6-6M16 4h4v4"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M3 4.5h18v12H3zM9 20.5h6M12 16.5v4M10 8v5l4.2-2.5z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8.5 3.5v4M15.5 3.5v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24"><path d="M3 4h18v11H3zM8 20l4-5 4 5M7 8.5h6M7 11.5h4"/></symbol>
+<symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M7.5 12.5v-1.5M10 12.5V8M12.5 12.5v-2.5"/></symbol>
+<symbol id="i-lang" viewBox="0 0 24 24"><path d="M3 5.5h11M8.5 3.5v2M5.5 5.5c1 3.5 3.5 6 7 7M11.5 5.5c-1 3.5-3.5 6-7 7M13.5 21l4-9 4 9M15 18h5"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/><circle cx="12" cy="13.5" r="1.8"/><path d="M9 20c0-1.8 1.3-3 3-3s3 1.2 3 3"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.6 1 2.5h6c0-.9.2-1.7 1-2.5A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5.5h18v13H3zM3 6l9 7 9-7"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></symbol>
+<symbol id="i-arr" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+<symbol id="sq-d" viewBox="0 0 44 40"><path d="M6 4c14 0 24 8 26 22M32 26l-7-4M32 26l3-8"/></symbol>
+<symbol id="sq-r" viewBox="0 0 44 40"><path d="M4 30c10-2 22-6 30-20M34 10l-8 1M34 10l1 8"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <nav class="nav" aria-label="Main">
+    <a href="#home" class="brand" aria-label="Khanabadosh home"><img class="lg-l" src="img/logo.png" alt="Khanabadosh" width="102" height="40"><img class="lg-d" src="img/logo-light.png" alt="Khanabadosh" width="102" height="40"></a>
+    <div class="links" id="links">
+      <a href="#services">Services</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#voices">Clients</a><a href="#faq">FAQ</a>
+    </div>
+    <a class="btn p" href="#contact">Let's talk</a>
+    <button class="mb" id="mb" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg class="ic"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </nav>
+</header>
+
+<main id="home">
+<section class="band hero">
+  <div class="wrap">
+    <div class="hgrid">
+      <h1><span>Make your impact</span><span><span class="u">understood.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 15C50 6 96 21 150 12S250 5 296 13"/></svg></span></span></h1>
+      <div class="art">
+        <svg viewBox="0 -50 1200 470" role="img" aria-label="Three overlapping circles, a megaphone, a film camera and a pen, along a dotted route from a tent to a flag">
+          <defs>
+            <clipPath id="cR"><circle cx="360" cy="200" r="160"/></clipPath>
+            <clipPath id="cY"><circle cx="600" cy="200" r="160"/></clipPath>
+            <mask id="rm" maskUnits="userSpaceOnUse" x="0" y="-50" width="1200" height="470"><path class="rt" pathLength="1" d="M130 356C220 412 300 404 380 392S560 404 640 394 860 388 940 390 1066 366 1108 322" stroke="#fff" stroke-width="12" fill="none"/></mask>
+          </defs>
+          <path d="M0 420V352Q86 316 214 398L224 420Z" fill="var(--sf2)"/>
+          <path d="M968 420Q1080 292 1200 326V420Z" fill="var(--sf2)"/>
+          <path d="M44 356 88 290 132 356Z" fill="var(--br)"/>
+          <path d="M80 356 88 324 96 356Z" fill="var(--bg)"/>
+          <path d="M88 290V276l14 5-14 5" fill="var(--yel)"/>
+          <path d="M130 356C220 412 300 404 380 392S560 404 640 394 860 388 940 390 1066 366 1108 322" fill="none" stroke="var(--br)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 11" mask="url(#rm)"/>
+          <path d="M1110 324V244" stroke="var(--br)" stroke-width="4" stroke-linecap="round"/>
+          <path class="flag" d="M1112 246 1158 260 1112 276Z" fill="var(--red)"/>
+          <g class="trav" opacity="0">
+            <set attributeName="opacity" to="1" begin="3.2s" fill="freeze"/>
+            <animateMotion dur="11s" begin="3.2s" repeatCount="indefinite" path="M130 356C220 412 300 404 380 392S560 404 640 394 860 388 940 390 1066 366 1108 322"/>
+            <ellipse cx="0" cy="1" rx="9" ry="2.5" fill="var(--br)" opacity=".25"/>
+            <path d="M-6 0 0-20 6 0" fill="var(--br)"/>
+            <circle cx="7" cy="-17" r="7" fill="var(--yel)"/>
+            <circle cx="0" cy="-25" r="5.5" fill="var(--br)"/>
+          </g>
+          <g class="bob">
+            <g class="cc"><circle cx="360" cy="200" r="160" fill="var(--red)"/></g>
+            <g class="cc b"><circle cx="600" cy="200" r="160" fill="var(--yel)"/></g>
+            <g class="cc c"><circle cx="840" cy="200" r="160" fill="var(--teal)"/></g>
+            <circle class="lens" cx="600" cy="200" r="160" clip-path="url(#cR)" fill="#e8762b"/>
+            <circle class="lens" cx="840" cy="200" r="160" clip-path="url(#cY)" fill="#6da447"/>
+            <use class="aic" href="#i-mega" x="270" y="140" width="120" height="120" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+            <use class="aic dk" href="#i-cam" x="540" y="140" width="120" height="120" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+            <use class="aic" href="#i-pen" x="810" y="140" width="120" height="120" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <text class="ann" x="70" y="18" transform="rotate(-7 70 18)">speak up</text>
+          <path class="annp" d="M150 30c30 6 50 22 62 46m0 0-12-4m12 4 2-13"/>
+          <text class="ann" x="600" y="-14" text-anchor="middle" transform="rotate(3 600 -14)">show it</text>
+          <text class="ann" x="1016" y="120" transform="rotate(-5 1016 120)">write it down</text>
+          <path class="annp" d="M1040 134c-6 26-18 42-38 54m0 0 4-12m-4 12 12 0"/>
+        </svg>
+      </div>
+      <div class="hside">
+        <div class="badge" aria-hidden="true">
+          <svg viewBox="0 0 200 200"><defs><path id="bp" d="M100 100m-72 0a72 72 0 1 1 144 0a72 72 0 1 1-144 0"/></defs>
+            <circle cx="100" cy="100" r="98" fill="var(--yel)"/>
+            <g class="spin"><text font-family="Poppins,sans-serif" font-weight="700" font-size="17" fill="#3b1c05"><textPath href="#bp" textLength="448" lengthAdjust="spacing">speak ✦ show ✦ write ✦ strategy to screen ✦</textPath></text></g>
+            <circle cx="88" cy="94" r="16" fill="var(--red)"/><circle cx="112" cy="94" r="16" fill="var(--teal)" opacity=".95"/><circle cx="100" cy="114" r="16" fill="#652814" opacity=".9"/>
+          </svg>
+        </div>
+        <p class="lede">We help startups and organisations amplify their impact story clearly, through branding, social media, campaigns and film.</p>
+        <div class="acts">
+          <a class="btn p" href="#contact">Tell us your story <svg class="ic"><use href="#i-arr"/></svg></a>
+          <a class="btn g" href="#work">See our work</a>
+        </div>
+      </div>
+    </div>
+    <p class="hand aud-l">who we work with <svg aria-hidden="true"><use href="#sq-d"/></svg></p>
+    <ul class="aud">
+      <li class="rv"><span class="dot r"><svg class="ic"><use href="#i-rocket"/></svg></span>Impact startups</li>
+      <li class="rv" style="--d:.06s"><span class="dot y"><svg class="ic"><use href="#i-leaf"/></svg></span>CSR and sustainability teams</li>
+      <li class="rv" style="--d:.12s"><span class="dot t"><svg class="ic"><use href="#i-ppl"/></svg></span>NGOs and foundations</li>
+      <li class="rv" style="--d:.18s"><span class="dot r"><svg class="ic"><use href="#i-inst"/></svg></span>Institutes and universities</li>
+      <li class="rv" style="--d:.24s"><span class="dot y"><svg class="ic"><use href="#i-flag"/></svg></span>Founders and changemakers</li>
+    </ul>
+  </div>
+</section>
+
+<div class="rib" aria-label="Organisations we have worked with">
+  <div class="rb b" aria-hidden="true"><div class="mq-t" id="mq2"></div></div>
+  <div class="rb a"><div class="mq-t" id="mq"></div></div>
+</div>
+
+<section class="band dkb" id="problem">
+  <div class="wrap">
+    <div class="sh">
+      <h2 class="rv">Great impact deserves to be seen.</h2>
+      <p class="lede rv">Most impact startups and teams are strong on doing the work and short on communicating it. Results sit in reports and decks while funders, partners, communities and customers never see or understand them.</p>
+    </div>
+    <p class="hand rv">sound familiar? <svg aria-hidden="true"><use href="#sq-d"/></svg></p>
+    <div class="notes">
+      <div class="note rv" style="--c:var(--red)"><svg class="ic"><use href="#i-ppl"/></svg><h3>Small team, no comms function</h3><p>Everyone is busy delivering the work, so nobody owns the story.</p></div>
+      <div class="note y rv" style="--c:var(--yel);--d:.08s"><svg class="ic"><use href="#i-chat"/></svg><h3>One language only</h3><p>The communities you serve and the people who fund you rarely read the same language.</p></div>
+      <div class="note rv" style="--c:var(--teal);--d:.16s"><svg class="ic"><use href="#i-doc"/></svg><h3>Not in the right format</h3><p>Funders expect video and social, not only PDFs.</p></div>
+      <div class="note c rv" style="--c:#fbeedc;--d:.24s"><svg class="ic"><use href="#i-chart"/></svg><h3>Impact hard to show</h3><p>Funders need clear proof of what changed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="sh">
+      <h2 class="rv">What we do</h2>
+      <div class="rv"><p class="lede">One team from strategy to screen: the words, the identity, the films and the people who will keep telling your story after we leave.</p><p class="hand">pick one, or all five <svg aria-hidden="true"><use href="#sq-d"/></svg></p></div>
+    </div>
+    <div class="svc">
+      <article class="card rv" style="--c:var(--red)"><span class="dot r"><svg class="ic"><use href="#i-tag"/></svg></span><h3>Brand and messaging</h3><p>Clear words and a strong identity, so everyone describes your work the same way.</p><ul class="tags"><li>Positioning</li><li>Messaging</li><li>Visual identity</li></ul></article>
+      <article class="card rv" style="--c:var(--yel);--d:.08s"><span class="dot y"><svg class="ic"><use href="#i-mega"/></svg></span><h3>Social media and campaigns</h3><p>Content that reaches the people who matter, planned, published and managed for you.</p><ul class="tags"><li>Social management</li><li>Campaigns</li><li>Reels</li></ul></article>
+      <article class="card rv" style="--d:.16s"><span class="reel" aria-hidden="true"></span><span class="dot"><svg class="ic"><use href="#i-cam"/></svg></span><h3>Film and content</h3><p>Stories you can watch, listen to and share, from a one-minute reel to a documentary.</p><ul class="tags"><li>Explainer and impact videos</li><li>CSR films</li><li>Documentaries</li><li>Podcasts</li><li>Photography</li><li>Infographics</li></ul></article>
+      <article class="card rv" style="--c:var(--teal)"><span class="dot t"><svg class="ic"><use href="#i-pen"/></svg></span><h3>Writing and training</h3><p>Impact reports made readable, and training so your own team can speak about its work confidently.</p><ul class="tags"><li>Impact reports</li><li>Team training</li></ul></article>
+      <article class="card rv" style="--c:var(--red);--d:.08s"><span class="dot r"><svg class="ic"><use href="#i-pod"/></svg></span><h3>Thought leadership</h3><p>A public voice for your founders and experts, in the places your field listens.</p><ul class="tags"><li>Op-eds</li><li>Ghostwriting</li><li>LinkedIn and founder branding</li><li>Speaker profiles</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh">
+      <h2 class="rv">Work we have done</h2>
+      <p class="lede rv">Selected projects with organisations we are proud to work with, across eight regions of India.</p>
+    </div>
+    <ol class="route rv" aria-label="Where our projects are">
+      <li style="--c:var(--red)">Jammu &amp; Kashmir</li><li style="--c:var(--yel)">New Delhi</li><li style="--c:var(--teal)">Uttar Pradesh</li><li style="--c:var(--red)">Madhya Pradesh</li><li style="--c:var(--yel)">Assam</li><li style="--c:var(--teal)">Hyderabad</li><li style="--c:var(--red)">Bangalore</li><li style="--c:var(--yel)">Kerala</li>
+    </ol>
+    <div class="bento">
+      <article class="card wk tint rv" style="--c:var(--yel)">
+        <span class="film" aria-hidden="true"><svg class="ic"><use href="#i-cam"/></svg></span>
+        <div class="wh"><span class="dot y"><svg class="ic"><use href="#i-cam"/></svg></span><h3>Video proposal and documentary</h3></div>
+        <p class="wp">Short documentaries asking whether agrivoltaics (AgriPV) can change farming.</p>
+        <ul class="orgs"><li>Renewable energy <span>Jammu &amp; Kashmir</span></li><li>Renewable energy <span>Madhya Pradesh</span></li></ul>
+        <a class="btn g drv" data-drive="docs" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-play"/></svg><span>See the documentaries</span></a>
+      </article>
+      <article class="card wk tint rv" style="--c:var(--teal);--d:.08s">
+        <span class="film" aria-hidden="true"><svg class="ic"><use href="#i-play"/></svg></span>
+        <div class="wh"><span class="dot t"><svg class="ic"><use href="#i-play"/></svg></span><h3>Video explainers (reels)</h3></div>
+        <p class="wp">Short explainers made for social media, turning research into something people stop scrolling for.</p>
+        <ul class="tags"><li>Renewable energy</li><li>AgriPV</li><li>Air quality</li></ul>
+        <a class="btn g drv" data-drive="reels" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-play"/></svg><span>Watch the reel</span></a>
+      </article>
+      <article class="card wk s5 rv">
+        <div class="wh"><span class="dot t"><svg class="ic"><use href="#i-pen"/></svg></span><h3>Cultural storytelling</h3></div>
+        <div class="pol">
+          <figure><img src="img/walk-golconda.jpg" alt="Students on an exploratory walk inside Golconda Fort" loading="lazy"><figcaption><b>Exploratory Walk in Golconda Fort</b>NALSAR Hyderabad</figcaption></figure>
+          <figure><img src="img/walk-pete.jpg" alt="A group on an exploratory walk in Bangalore Pete" loading="lazy"><figcaption><b>Exploratory Walk in Bangalore Pete</b>NLSIU Bangalore</figcaption></figure>
+        </div>
+      </article>
+      <article class="card wk s4 rv" style="--d:.08s">
+        <div class="wh"><span class="dot r"><svg class="ic"><use href="#i-chat"/></svg></span><h3>Impact stories</h3></div>
+        <ul class="orgs">
+          <li>ComMutiny <span>New Delhi</span></li>
+          <li>Ekta Graminjan Sahayog Sanstha <span>Madhya Pradesh</span></li>
+          <li>Alarmo Trust <span>Kerala</span></li>
+          <li>Praveera Social <span>Uttar Pradesh</span></li>
+          <li>Impact Weaver <span>Assam</span></li>
+        </ul>
+      </article>
+      <article class="card wk s3 tint rv" style="--c:var(--red);--d:.16s">
+        <div class="wh"><span class="dot r"><svg class="ic"><use href="#i-mega"/></svg></span><h3>Social media management</h3></div>
+        <p class="wp">Day-to-day social media for research, policy and education organisations: planning, posting and community.</p>
+        <ul class="tags"><li>Content calendars</li><li>Posting</li><li>Community</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="approach" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh">
+      <h2 class="rv">Why Khanabadosh</h2>
+      <p class="lede rv">Khanabadosh means nomad. We travel to where your work happens, and come back with a story people understand.</p>
+    </div>
+    <ul class="why">
+      <li class="rv"><span class="dot r"><svg class="ic"><use href="#i-lens"/></svg></span><h3>We understand your field</h3><p>Science, policy and development.</p></li>
+      <li class="rv" style="--d:.06s"><span class="dot y"><svg class="ic"><use href="#i-ppl"/></svg></span><h3>One team, strategy to screen</h3><p>No hand-offs between agencies.</p></li>
+      <li class="rv" style="--d:.12s"><span class="dot t"><svg class="ic"><use href="#i-lang"/></svg></span><h3>Your languages, your audience</h3><p>Made for the people you need to reach.</p></li>
+      <li class="rv" style="--d:.18s"><span class="dot r"><svg class="ic"><use href="#i-home"/></svg></span><h3>Grounded in real communities</h3><p>Stories told with people, not about them.</p></li>
+      <li class="rv" style="--d:.24s"><span class="dot y"><svg class="ic"><use href="#i-bulb"/></svg></span><h3>We build your team's skills</h3><p>So the story keeps going after us.</p></li>
+    </ul>
+
+    <div class="sub rv"><h3>How we work</h3><p class="hand">four steps, every project</p></div>
+    <ol class="steps" style="list-style:none;padding:0;margin:0">
+      <li class="rv" data-n="1" style="--c:var(--red)"><h3>Listen and audit</h3><p>We learn your work and review what you already say, where, and to whom.</p></li>
+      <li class="rv" data-n="2" style="--c:var(--yel);--d:.08s"><h3>Plan your story</h3><p>One clear message, the audiences that matter, and the formats that reach them.</p></li>
+      <li class="rv" data-n="3" style="--c:var(--teal);--d:.16s"><h3>Create and publish</h3><p>Films, posts, reports and campaigns, made and put out into the world.</p></li>
+      <li class="rv" data-n="4" style="--c:var(--red);--d:.24s"><h3>Measure and improve</h3><p>We track what lands and sharpen the next round.</p></li>
+    </ol>
+
+    <div class="sub rv"><h3>Engagement models</h3><p class="price">pricing on request</p></div>
+    <div class="models">
+      <div class="tk rv" style="--c:var(--red)"><span class="dot r"><svg class="ic"><use href="#i-cal"/></svg></span><div><h3>Monthly retainer</h3><p>Your ongoing communications team, month after month.</p></div></div>
+      <div class="tk rv" style="--c:var(--yel);--d:.08s"><span class="dot y"><svg class="ic"><use href="#i-doc"/></svg></span><div><h3>One-off project</h3><p>A film, a report, a campaign: one piece, done well.</p></div></div>
+      <div class="tk rv" style="--c:var(--teal);--d:.16s"><span class="dot t"><svg class="ic"><use href="#i-board"/></svg></span><div><h3>Training and advisory</h3><p>Workshops and guidance for the team you already have.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band yb" id="voices">
+  <div class="wrap">
+    <div class="sh">
+      <h2 class="rv">What our partners say</h2>
+      <p class="lede rv">From NGOs in the field to CSR teams, the work is measured by whether people finally get it.</p>
+    </div>
+    <div class="quotes">
+      <figure class="q rv" style="--c:var(--red)"><blockquote>We could really bring out the voice of our community partners through the impact story written by Khanabadosh.</blockquote><footer><b>Community manager</b>NGO</footer></figure>
+      <figure class="q rv" style="--c:var(--teal);--d:.08s"><blockquote>The impact film really hit the core message we wanted to deliver to the viewers and the funders.</blockquote><footer><b>CSR project management</b>Impact film</footer></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap fq">
+    <div class="side">
+      <h2 class="rv">Questions, answered</h2>
+      <p class="lede rv">Not covered here? Write to us and we will reply with a straight answer.</p>
+      <div class="rv"><a class="btn g" href="#contact">Ask us directly</a></div>
+    </div>
+    <div class="rv" id="qs"></div>
+  </div>
+</section>
+
+<section class="band cta" id="contact">
+  <svg class="blobs" viewBox="0 0 400 400" aria-hidden="true"><circle cx="140" cy="200" r="120" fill="var(--red)"/><circle cx="260" cy="200" r="120" fill="var(--yel)"/><circle cx="200" cy="300" r="120" fill="var(--teal)"/></svg>
+  <div class="wrap">
+    <div>
+      <h2 class="rv">Let's tell your impact story.</h2>
+      <p class="lede rv">Tell us what you do and who needs to understand it. We will come back with how we would tell it.</p>
+      <p class="hand">say hello, any way you like <svg aria-hidden="true"><use href="#sq-r"/></svg></p>
+      <div class="ct">
+        <a href="mailto:khanabadosh.explore@gmail.com"><span class="dot r"><svg class="ic"><use href="#i-mail"/></svg></span><span>khanabadosh.explore@gmail.com</span></a>
+        <a href="https://wa.me/919446027648" target="_blank" rel="noopener"><span class="dot t"><svg class="ic"><use href="#i-wa"/></svg></span><span>Phone / WhatsApp: 9446027648</span></a>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <div class="fld">
+        <h3>Start a conversation</h3>
+        <div class="row"><label for="fn">Your name<input id="fn" name="name" required autocomplete="name"></label><label for="fo">Organisation<input id="fo" name="org" autocomplete="organization"></label></div>
+        <label for="fe">Email<input id="fe" name="email" type="email" required autocomplete="email"></label>
+        <label for="fs">What do you need?<select id="fs" name="need"><option>Brand and messaging</option><option>Social media and campaigns</option><option>Film and content</option><option>Writing and training</option><option>Thought leadership</option><option>Not sure yet</option></select></label>
+        <label for="fm">Tell us about your work<textarea id="fm" name="msg" required></textarea></label>
+        <button class="btn p" type="submit">Prepare my message <svg class="ic"><use href="#i-arr"/></svg></button>
+        <p class="fine" id="ferr" role="alert">Your note stays on this page until you send it by email or WhatsApp.</p>
+      </div>
+      <div class="done" aria-live="polite">
+        <h3>Your message is ready</h3>
+        <p>Send it to us by email or WhatsApp, or copy it.</p>
+        <pre id="out"></pre>
+        <div class="acts"><a class="btn p" id="se" href="#">Email it</a><a class="btn g" id="sw" href="#" target="_blank" rel="noopener">WhatsApp</a><button class="btn g" type="button" id="cp">Copy</button></div>
+        <button class="btn g" type="button" id="ed" style="width:fit-content">Edit</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="ft band">
+  <div class="wrap">
+    <img src="img/logo-light.png" alt="Khanabadosh" width="87" height="34">
+    <nav aria-label="Footer"><a href="#services">Services</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+    <span>© <span id="yr">2026</span> Khanabadosh</span>
+  </div>
+</footer>
+
+<script>
+{
+const orgs=[['ComMutiny','red'],['Ekta Graminjan Sahayog Sanstha','teal'],['Alarmo Trust','red'],['Praveera Social','teal'],['Impact Weaver','red'],['NALSAR Hyderabad','teal'],['NLSIU Bangalore','red']];
+const one=orgs.map(([n,c])=>`<span style="--c:var(--${c})">${n}</span>`).join('');
+document.getElementById('mq').innerHTML=one+one.replace(/<span /g,'<span aria-hidden="true" ');
+const work=['impact stories','documentaries','reels','campaigns','thought leadership','training','branding','podcasts'];
+const two=work.map(w=>`<span style="--c:var(--yel)">${w}</span>`).join('');
+document.getElementById('mq2').innerHTML=two+two;
+
+/* Google Drive links for the video cards: paste each shared folder or file URL between the quotes */
+const DRIVE={docs:'https://docs.google.com/document/d/1lBNEd4qXkz600p-gDBELtRPwZcUVl2Nu/edit',reels:'https://drive.google.com/file/d/1kZ_fcKr5Les8ZmeMjAaHVD1dvcXCwd5i/view?usp=sharing'};
+document.querySelectorAll('[data-drive]').forEach(a=>{const u=DRIVE[a.dataset.drive];
+  if(u){a.href=u}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.querySelector('span').textContent='Drive link coming soon'}});
+
+const faq=[
+['Who do you work with?','Impact startups, CSR and sustainability teams, NGOs and foundations, institutes and universities, and founders and changemakers. If your work changes something real and people need to understand it, we can help.'],
+['We have no communications team. Can you still help?','That is the most common situation we see. We can act as your communications function on a monthly retainer, and train your team so they can carry the story themselves.'],
+['How does a project start?','Every project follows four steps: we listen and audit what you already have, plan your story, create and publish, then measure and improve. The first conversation is about your work, not our services.'],
+['How much does it cost?','Pricing is on request, because it depends on what you need. Choose a monthly retainer, a one-off project, or training and advisory, and we will send a clear proposal for that scope.'],
+['Can you create in languages other than English?','Yes. We plan and make content in the languages your communities, partners and funders actually use, not only English.'],
+['Do you understand technical subjects?','Yes. We work in science, policy and development, including explainers on agrivoltaics, renewable energy and air quality.'],
+['Where do you work?','Across India. Our projects so far span Jammu & Kashmir, New Delhi, Uttar Pradesh, Madhya Pradesh, Assam, Hyderabad, Bangalore and Kerala.']];
+document.getElementById('qs').innerHTML=faq.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}<i><svg class="ic" style="width:18px;height:18px"><path d="M12 5v14M5 12h14"/></svg></i></summary><p>${a}</p></details>`).join('');
+
+const top=document.getElementById('top'),mb=document.getElementById('mb');
+const onS=()=>top.classList.toggle('s',scrollY>8);onS();addEventListener('scroll',onS,{passive:true});
+mb.addEventListener('click',()=>{const o=top.classList.toggle('o');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu')});
+document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{top.classList.remove('o');mb.setAttribute('aria-expanded','false')}));
+
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('svg').forEach(s=>s.pauseAnimations&&s.pauseAnimations())}
+
+const rv=[...document.querySelectorAll('.rv')];
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});rv.forEach(el=>io.observe(el))}else rv.forEach(el=>el.classList.add('in'));
+
+const f=document.getElementById('f'),err=document.getElementById('ferr'),out=document.getElementById('out');
+const v=id=>document.getElementById(id).value.trim();
+f.addEventListener('submit',e=>{e.preventDefault();
+  const miss=['fn','fe','fm'].filter(id=>!v(id));
+  if(miss.length||!/^\S+@\S+\.\S+$/.test(v('fe'))){err.textContent='Please add your name, a valid email and a few words about your work.';err.style.color='#b3261e';document.getElementById(miss[0]||'fe').focus();return}
+  const txt=`Hello Khanabadosh,\n\n${v('fm')}\n\nI'm interested in: ${v('fs')}\n\n${v('fn')}${v('fo')?', '+v('fo'):''}\n${v('fe')}`;
+  out.textContent=txt;
+  document.getElementById('se').href='mailto:khanabadosh.explore@gmail.com?subject='+encodeURIComponent('Enquiry: '+v('fs'))+'&body='+encodeURIComponent(txt);
+  document.getElementById('sw').href='https://wa.me/919446027648?text='+encodeURIComponent(txt);
+  f.classList.add('sent');err.textContent='Your note stays on this page until you send it by email or WhatsApp.';err.style.color='';
+});
+document.getElementById('ed').addEventListener('click',()=>f.classList.remove('sent'));
+const cp=document.getElementById('cp');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(out.textContent);cp.textContent='Copied'}catch(_){cp.textContent='Select the text above to copy'}setTimeout(()=>cp.textContent='Copy',2200)});
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
