@@ -295,7 +295,11 @@ form .btn.g{color:#4a1c0e;border-color:#e2d4c3}
 .fine{font-size:13px;color:#7a6253}
 .done{display:none;gap:14px}
 .done pre{white-space:pre-wrap;background:#f3ebe0;border-radius:12px;padding:14px;margin:0;font:14px/1.5 "DM Sans",sans-serif;max-height:200px;overflow:auto}
-.fld{display:grid;gap:16px}form.sent .fld{display:none}form.sent .done{display:grid}
+.fld{display:grid;gap:16px}form.sent .fld,form.got .fld{display:none}form.sent .done{display:grid}
+.ok{display:none;gap:14px;justify-items:start}form.got .ok{display:grid}
+.ok .dot{width:60px;height:60px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+form .btn.p[disabled]{opacity:.7;cursor:progress}
 .blobs{position:absolute;right:-90px;top:-110px;width:380px;opacity:.2;pointer-events:none}
 .blobs circle{transform-box:fill-box;transform-origin:center;animation:bob 6s ease-in-out infinite}
 .blobs circle:nth-child(2){animation-delay:-2s}.blobs circle:nth-child(3){animation-delay:-4s}
@@ -622,15 +626,22 @@ summary{font-size:17px;padding:18px 0}
         <label for="fe">Email<input id="fe" name="email" type="email" required autocomplete="email"></label>
         <label for="fs">What do you need?<select id="fs" name="need"><option value="">Choose one</option><option>Brand and messaging</option><option>Social media and campaigns</option><option>Film and content</option><option>Writing and training</option><option>Thought leadership</option><option>Not sure yet</option></select></label>
         <label for="fm">Tell us about your work<textarea id="fm" name="msg" required></textarea></label>
-        <p class="fine" id="ferr" role="alert">Next, you send it from your own email or WhatsApp. Nothing is sent until you do.</p>
-        <button class="btn p" type="submit">Continue to send <svg class="ic"><use href="#i-arr"/></svg></button>
+        <input type="checkbox" name="botcheck" id="fb" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="fine" id="ferr" role="alert"></p>
+        <button class="btn p" type="submit" id="fsub"><span>Continue to send</span> <svg class="ic"><use href="#i-arr"/></svg></button>
       </div>
       <div class="done" aria-live="polite">
         <h3>Almost there: send it to us</h3>
-        <p>Your message is written below. Choose how to send it.</p>
+        <p id="dmsg">Your message is written below. Choose how to send it.</p>
         <pre id="out"></pre>
         <div class="acts"><a class="btn p" id="se" href="#">Send by email</a><a class="btn g" id="sw" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn g" type="button" id="cp">Copy</button></div>
         <button class="btn g" type="button" id="ed" style="width:fit-content">Edit</button>
+      </div>
+      <div class="ok" aria-live="polite">
+        <span class="dot t"><svg class="ic"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <h3>Thanks, message received</h3>
+        <p id="okp">We will reply to you by email soon.</p>
+        <button class="btn g" type="button" id="again">Send another message</button>
       </div>
     </form>
   </div>
@@ -681,16 +692,38 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
 
 const f=document.getElementById('f'),err=document.getElementById('ferr'),out=document.getElementById('out');
 const v=id=>document.getElementById(id).value.trim();
-f.addEventListener('submit',e=>{e.preventDefault();
-  const miss=['fn','fe','fm'].filter(id=>!v(id));
-  if(miss.length||!/^\S+@\S+\.\S+$/.test(v('fe'))){err.textContent='Please add your name, a valid email and a few words about your work.';err.style.color='#b3261e';document.getElementById(miss[0]||'fe').focus();return}
-  const txt=`Hello Khanabadosh,\n\n${v('fm')}\n\nI'm interested in: ${v('fs')||'Not sure yet'}\n\n${v('fn')}${v('fo')?', '+v('fo'):''}\n${v('fe')}`;
-  out.textContent=txt;
+/* Web3Forms access key (from web3forms.com): paste it between the quotes to send messages straight to the inbox.
+   Left empty, the form falls back to opening the visitor's email or WhatsApp. */
+const W3F_KEY='e23c4335-d6cb-4f4e-adf8-10a0c7ab08b9';
+const sub=document.getElementById('fsub'),subT=sub.querySelector('span');
+const HINT=W3F_KEY?'Your message comes straight to our inbox.':'Next, you send it from your own email or WhatsApp. Nothing is sent until you do.';
+subT.textContent=W3F_KEY?'Send message':'Continue to send';
+const hint=()=>{err.textContent=HINT;err.style.color=''};hint();
+const manual=(txt,note)=>{out.textContent=txt;
   document.getElementById('se').href='mailto:khanabadosh.explore@gmail.com?subject='+encodeURIComponent('Enquiry: '+(v('fs')||'General'))+'&body='+encodeURIComponent(txt);
   document.getElementById('sw').href='https://wa.me/919446027648?text='+encodeURIComponent(txt);
-  f.classList.add('sent');err.textContent='Next, you send it from your own email or WhatsApp. Nothing is sent until you do.';err.style.color='';
+  document.getElementById('dmsg').textContent=note;f.classList.add('sent')};
+f.addEventListener('submit',async e=>{e.preventDefault();
+  const miss=['fn','fe','fm'].filter(id=>!v(id));
+  if(miss.length||!/^\S+@\S+\.\S+$/.test(v('fe'))){err.textContent='Please add your name, a valid email and a few words about your work.';err.style.color='#b3261e';document.getElementById(miss[0]||'fe').focus();return}
+  const need=v('fs')||'Not sure yet';
+  const txt=`Hello Khanabadosh,\n\n${v('fm')}\n\nI'm interested in: ${need}\n\n${v('fn')}${v('fo')?', '+v('fo'):''}\n${v('fe')}`;
+  hint();
+  if(!W3F_KEY){manual(txt,'Your message is written below. Choose how to send it.');return}
+  sub.disabled=true;subT.textContent='Sending…';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:W3F_KEY,subject:'Website enquiry: '+need+' from '+v('fn'),from_name:'Khanabadosh website',
+        name:v('fn'),email:v('fe'),organisation:v('fo')||'-',service:need,message:v('fm'),botcheck:document.getElementById('fb').checked})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||!d.success)throw new Error(d.message||'failed');
+    document.getElementById('okp').textContent=`We will reply to ${v('fe')} soon.`;
+    f.classList.add('got');f.reset();
+  }catch(_){manual(txt,"We couldn't send it automatically. Please send it by email or WhatsApp instead.")}
+  finally{sub.disabled=false;subT.textContent='Send message'}
 });
 document.getElementById('ed').addEventListener('click',()=>f.classList.remove('sent'));
+document.getElementById('again').addEventListener('click',()=>f.classList.remove('got'));
 const cp=document.getElementById('cp');
 cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(out.textContent);cp.textContent='Copied'}catch(_){cp.textContent='Select the text above to copy'}setTimeout(()=>cp.textContent='Copy',2200)});
 document.getElementById('yr').textContent=new Date().getFullYear();
