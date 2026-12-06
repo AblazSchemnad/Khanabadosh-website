@@ -614,7 +614,7 @@ summary{font-size:17px;padding:18px 0}
       <p class="lede rv">Tell us what you do and who needs to understand it. We will come back with how we would tell it.</p>
       <p class="hand">say hello, any way you like <svg aria-hidden="true"><use href="#sq-r"/></svg></p>
       <div class="ct">
-        <a href="mailto:khanabadosh.explore@gmail.com"><span class="dot r"><svg class="ic"><use href="#i-mail"/></svg></span><span>khanabadosh.explore@gmail.com</span></a>
+        <a href="mailto:connect@khanabadosh.org"><span class="dot r"><svg class="ic"><use href="#i-mail"/></svg></span><span>connect@khanabadosh.org</span></a>
         <a href="https://wa.me/919446027648" target="_blank" rel="noopener"><span class="dot t"><svg class="ic"><use href="#i-wa"/></svg></span><span>WhatsApp +91 94460 27648</span></a>
         <a href="tel:+919446027648"><span class="dot y"><svg class="ic"><use href="#i-phone"/></svg></span><span>Call +91 94460 27648</span></a>
       </div>
@@ -700,7 +700,7 @@ const HINT=W3F_KEY?'Your message comes straight to our inbox.':'Next, you send i
 subT.textContent=W3F_KEY?'Send message':'Continue to send';
 const hint=()=>{err.textContent=HINT;err.style.color=''};hint();
 const manual=(txt,note)=>{out.textContent=txt;
-  document.getElementById('se').href='mailto:khanabadosh.explore@gmail.com?subject='+encodeURIComponent('Enquiry: '+(v('fs')||'General'))+'&body='+encodeURIComponent(txt);
+  document.getElementById('se').href='mailto:connect@khanabadosh.org?subject='+encodeURIComponent('Enquiry: '+(v('fs')||'General'))+'&body='+encodeURIComponent(txt);
   document.getElementById('sw').href='https://wa.me/919446027648?text='+encodeURIComponent(txt);
   document.getElementById('dmsg').textContent=note;f.classList.add('sent')};
 f.addEventListener('submit',async e=>{e.preventDefault();
