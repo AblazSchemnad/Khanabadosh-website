@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://khanabadosh.org/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <image:image><image:loc>https://khanabadosh.org/og-image.png</image:loc></image:image>
+    <image:image><image:loc>https://khanabadosh.org/img/walk-golconda.jpg</image:loc></image:image>
+    <image:image><image:loc>https://khanabadosh.org/img/walk-pete.jpg</image:loc></image:image>
+  </url>
+</urlset>

@@ -1,0 +1,27 @@
+# Khanabadosh: everyone is welcome, including AI search and answer engines.
+User-agent: *
+Allow: /
+
+# AI crawlers are allowed explicitly so the site can be cited in AI answers.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://khanabadosh.org/sitemap.xml
